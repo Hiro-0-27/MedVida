@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedVida | Gestão de Saúde</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <span>MedVida</span>
+        </div>
+
+        <nav class="menu">
+            <button class="menu-item active" data-page="inicio"><span>⌂</span> Início</button>
+            <button class="menu-item" data-page="pacientes"><span>♧</span> Pacientes</button>
+            <button class="menu-item" data-page="triagem"><span>♡</span> Triagem</button>
+            <button class="menu-item" data-page="atendimento"><span>✚</span> Atendimento</button>
+            <button class="menu-item" data-page="prontuarios"><span>▤</span> Prontuários</button>
+            <button class="menu-item" data-page="receitas"><span>▧</span> Receitas</button>
+            <button class="menu-item" data-page="favoritos"><span>☆</span> Favoritos</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="menu-item" data-page="configuracoes"><span>⚙</span> Configurações</button>
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="page-title">Início</h1>
+                <p>Bem-vindo ao MedVida</p>
+            </div>
+
+            <div class="user-area">
+
+                <button class="theme-toggle" id="themeToggle" type="button">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Modo escuro</span>
+                </button>
+
+                <span class="online-dot"></span>
+                <span>Online</span>
+                <div class="avatar">P</div>
+
+            </div>
+
+        </header>
+
+        <!-- INÍCIO -->
+
+        <section id="inicio" class="page active">
+
+            <div class="welcome">
+                <div>
+                    <h2>Olá! 👋</h2>
+                    <p>O que deseja fazer hoje?</p>
+                </div>
+                <div class="welcome-icon">🩺</div>
+            </div>
+
+            <div class="quick-actions">
+
+                <button class="action-card" data-page="pacientes">
+                    <div class="action-icon">👥</div>
+                    <strong>Pacientes</strong>
+                    <small>Ver cadastros</small>
+                </button>
+
+                <button class="action-card" data-page="triagem">
+                    <div class="action-icon">❤️</div>
+                    <strong>Triagem</strong>
+                    <small>Ver prioridades</small>
+                </button>
+
+                <button class="action-card" data-page="atendimento">
+                    <div class="action-icon">🩺</div>
+                    <strong>Atendimento</strong>
+                    <small>Novo atendimento</small>
+                </button>
+
+                <button class="action-card" data-page="receitas">
+                    <div class="action-icon">💊</div>
+                    <strong>Receitas</strong>
+                    <small>Prescrições</small>
+                </button>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Resumo</h2>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div>
+                        <strong id="total-pacientes">0</strong>
+                        <span>Pacientes</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div>
+                        <strong>0</strong>
+                        <span>Aguardando</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <strong>0</strong>
+                        <span>Atendidos</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Fila de atendimento</h2>
+                <button class="text-button" data-page="triagem">Ver todos →</button>
+            </div>
+
+            <div class="empty-state">
+                <div>📋</div>
+                <h3>Nenhum paciente na fila</h3>
+                <p>Os novos atendimentos aparecerão aqui.</p>
+            </div>
+
+        </section>
+
+        <!-- PACIENTES -->
+
+        <section id="pacientes" class="page">
+
+            <div class="page-heading">
+                <div class="large-icon">👥</div>
+                <h2>Pacientes</h2>
+                <p>Cadastre e consulte pacientes.</p>
+            </div>
+
+            <div class="patient-toolbar">
+
+                <input
+                    type="search"
+                    id="patient-search"
+                    placeholder="🔎 Pesquisar por nome ou CPF..."
+                >
+
+                <button class="primary-button" id="new-patient" type="button">
+                    + Novo paciente
+                </button>
+
+            </div>
+
+            <div id="patient-form-container" class="patient-form-container" hidden>
+
+                <div class="form-heading">
+                    <h2>Novo paciente</h2>
+                    <button type="button" id="close-patient-form" class="close-button">✕</button>
+                </div>
+
+                <form id="patient-form">
+
+                    <div class="form-grid">
+
+                        <label class="full-width">
+                            Nome completo *
+                            <input type="text" id="patient-name" required maxlength="120" placeholder="Nome do paciente">
+                        </label>
+
+                        <label>
+                            CPF
+                            <input type="text" id="patient-cpf" maxlength="14" placeholder="000.000.000-00">
+                        </label>
+
+                        <label>
+                            Data de nascimento *
+                            <input type="date" id="patient-birth" required>
+                        </label>
+
+                        <label>
+                            Sexo
+                            <select id="patient-sex">
+                                <option value="">Não informado</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Telefone
+                            <input type="tel" id="patient-phone" placeholder="(00) 00000-0000">
+                        </label>
+
+                        <label class="full-width">
+                            Endereço
+                            <input type="text" id="patient-address" placeholder="Rua, número, cidade">
+                        </label>
+
+                        <label class="full-width">
+                            Alergias conhecidas
+                            <textarea id="patient-allergies" rows="2" placeholder="Informe alergias ou escreva 'Não informado'"></textarea>
+                        </label>
+
+                        <label class="full-width">
+                            O que está sentindo?
+                            <textarea id="patient-symptoms" rows="3" placeholder="Descreva os sintomas relatados pelo paciente"></textarea>
+                        </label>
+
+                        <label class="full-width">
+                            Observações
+                            <textarea id="patient-notes" rows="2" placeholder="Informações adicionais"></textarea>
+                        </label>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancel-patient" class="secondary-button">Cancelar</button>
+                        <button type="submit" class="primary-button">Salvar paciente</button>
+                    </div>
+
+                    <p class="form-disclaimer">
+                        Protótipo de testes. Não utilize dados reais de pacientes.
+                    </p>
+
+                </form>
+
+            </div>
+
+            <div class="patient-list-area">
+
+                <div class="section-heading">
+                    <h2>Lista de pacientes</h2>
+                    <span id="patient-count">0 registros</span>
+                </div>
+
+                <div id="patient-list">
+                    <div class="empty-state">
+                        <div>👤</div>
+                        <h3>Nenhum cadastro ainda</h3>
+                        <p>Comece adicionando um paciente.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRIAGEM -->
+
+        <section id="triagem" class="page">
+
+            <div class="page-heading">
+                <div class="large-icon">❤️</div>
+                <h2>Triagem</h2>
+                <p>Registro e classificação de pacientes.</p>
+            </div>
+
+            <!-- CLASSIFICAÇÃO DE RISCO -->
+
+            <div class="section-heading">
+                <h2>Classificação de risco</h2>
+            </div>
+
+            <div class="risk-list">
+
+                <div class="risk red">
+                    🔴 <strong>Vermelho</strong>
+                    <span>Emergência</span>
+                </div>
+
+                <div class="risk orange">
+                    🟠 <strong>Laranja</strong>
+                    <span>Muito urgente</span>
+                </div>
+
+                <div class="risk yellow">
+                    🟡 <strong>Amarelo</strong>
+                    <span>Urgente</span>
+                </div>
+
+                <div class="risk green">
+                    🟢 <strong>Verde</strong>
+                    <span>Pouco urgente</span>
+                </div>
+
+                <div class="risk blue">
+                    🔵 <strong>Azul</strong>
+                    <span>Não urgente</span>
+                </div>
+
+            </div>
+
+            <p class="notice">
+                Classificação ilustrativa. A definição clínica deverá seguir
+                protocolo validado e avaliação profissional.
+            </p>
+
+            <!-- FORMULÁRIO DE TRIAGEM -->
+
+            <div class="section-heading">
+                <h2>Nova triagem</h2>
+            </div>
+
+            <div class="triagem-formulario">
+
+                <form id="triagem-form">
+
+                    <div class="form-grid">
+
+                        <label class="full-width">
+                            Nome do paciente *
+                            <input
+                                type="text"
+                                id="triagem-paciente"
+                                placeholder="Nome completo"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Pressão arterial
+                            <input
+                                type="text"
+                                id="triagem-pressao"
+                                placeholder="Ex.: 120/80"
+                            >
+                        </label>
+
+                        <label>
+                            Temperatura (°C)
+                            <input
+                                type="number"
+                                id="triagem-temperatura"
+                                step="0.1"
+                                placeholder="Ex.: 36.5"
+                            >
+                        </label>
+
+                        <label>
+                            Frequência cardíaca (bpm)
+                            <input
+                                type="number"
+                                id="triagem-frequencia"
+                                placeholder="Ex.: 80"
+                            >
+                        </label>
+
+                        <label>
+                            Saturação (%)
+                            <input
+                                type="number"
+                                id="triagem-saturacao"
+                                min="0"
+                                max="100"
+                                placeholder="Ex.: 98"
+                            >
+                        </label>
+
+                        <label class="full-width">
+                            Queixa principal *
+                            <textarea
+                                id="triagem-queixa"
+                                rows="3"
+                                placeholder="Descreva o que o paciente está sentindo..."
+                                required
+                            ></textarea>
+                        </label>
+
+                        <label class="full-width">
+                            Classificação de risco *
+                            <select id="triagem-classificacao" required>
+                                <option value="">Selecione uma classificação</option>
+                                <option value="Vermelho">🔴 Vermelho - Emergência</option>
+                                <option value="Laranja">🟠 Laranja - Muito urgente</option>
+                                <option value="Amarelo">🟡 Amarelo - Urgente</option>
+                                <option value="Verde">🟢 Verde - Pouco urgente</option>
+                                <option value="Azul">🔵 Azul - Não urgente</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-button">
+                            Limpar
+                        </button>
+
+                        <button type="submit" class="primary-button">
+                            Salvar triagem
+                        </button>
+                    </div>
+
+                    <p class="form-disclaimer">
+                        Protótipo de testes. Utilize apenas dados fictícios.
+                    </p>
+
+                </form>
+
+            </div>
+
+            <!-- HISTÓRICO DE TRIAGENS -->
+
+            <div class="section-heading">
+                <h2>Triagens registradas</h2>
+            </div>
+
+            <input
+                type="search"
+                id="triagem-busca"
+                placeholder="🔎 Buscar paciente..."
+            >
+
+            <div id="triagem-lista">
+
+                <div class="empty-state">
+                    <div>📋</div>
+                    <h3>Nenhuma triagem registrada</h3>
+                    <p>As triagens cadastradas aparecerão aqui.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ATENDIMENTO -->
+
+        <!-- ATENDIMENTO -->
+
+<section id="atendimento" class="page">
+
+    <div class="page-heading">
+        <div class="large-icon">🩺</div>
+        <h2>Atendimento</h2>
+        <p>Registre e acompanhe os atendimentos.</p>
+    </div>
+
+    <div class="section-heading">
+        <h2>Novo atendimento</h2>
+    </div>
+
+    <div class="atendimento-formulario">
+        <form id="atendimento-form">
+
+            <div class="form-grid">
+
+                <label class="full-width">
+                    Paciente *
+                    <select id="atendimento-paciente" required>
+                        <option value="">Selecione um paciente</option>
+                    </select>
+                </label>
+
+                <label>
+                    Profissional responsável *
+                    <input
+                        type="text"
+                        id="atendimento-profissional"
+                        maxlength="120"
+                        placeholder="Nome do profissional"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Tipo de atendimento *
+                    <select id="atendimento-tipo" required>
+                        <option value="">Selecione</option>
+                        <option value="Consulta">Consulta</option>
+                        <option value="Retorno">Retorno</option>
+                        <option value="Enfermagem">Enfermagem</option>
+                        <option value="Procedimento">Procedimento</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </label>
+
+                <label class="full-width">
+                    Relato do paciente *
+                    <textarea
+                        id="atendimento-relato"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Descreva o relato do paciente..."
+                        required
+                    ></textarea>
+                </label>
+
+                <label class="full-width">
+                    Avaliação e observações
+                    <textarea
+                        id="atendimento-avaliacao"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Registre as observações..."
+                    ></textarea>
+                </label>
+
+                <label class="full-width">
+                    Conduta e orientações
+                    <textarea
+                        id="atendimento-conduta"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Registre as orientações..."
+                    ></textarea>
+                </label>
+
+                <label>
+                    Situação
+                    <select id="atendimento-status">
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Concluído">Concluído</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="reset" class="secondary-button">
+                    Limpar
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Salvar atendimento
+                </button>
+            </div>
+
+            <p class="form-disclaimer">
+                Protótipo de testes. Utilize somente dados fictícios.
+            </p>
+
+        </form>
+    </div>
+
+    <div class="section-heading atendimento-lista-heading">
+        <h2>Histórico de atendimentos</h2>
+        <span id="atendimento-contagem">0 registros</span>
+    </div>
+
+    <input
+        type="search"
+        id="atendimento-busca"
+        class="atendimento-busca"
+        placeholder="🔎 Pesquisar paciente ou profissional..."
+    >
+
+    <div id="atendimento-lista">
+        <div class="empty-state">
+            <div>🩺</div>
+            <h3>Nenhum atendimento registrado</h3>
+            <p>Os atendimentos aparecerão aqui.</p>
+        </div>
+    </div>
+
+</section>
+
+        <!-- PRONTUÁRIOS -->
+
+        <!-- PRONTUÁRIOS -->
+
+<section id="prontuarios" class="page">
+
+    <div class="page-heading">
+        <div class="large-icon">📋</div>
+        <h2>Prontuários</h2>
+        <p>Histórico e acompanhamento dos pacientes.</p>
+    </div>
+
+    <!-- PESQUISA E SELEÇÃO -->
+
+    <div class="prontuario-selecao">
+        <label for="prontuario-paciente">
+            Selecionar paciente
+        </label>
+
+        <select id="prontuario-paciente">
+            <option value="">Selecione um paciente cadastrado</option>
+        </select>
+
+        <p>Escolha um paciente para consultar seu prontuário.</p>
+    </div>
+
+    <!-- CONTEÚDO DO PRONTUÁRIO -->
+
+    <div id="prontuario-conteudo" hidden>
+
+        <!-- IDENTIFICAÇÃO -->
+
+        <div class="prontuario-paciente-card">
+
+            <div class="prontuario-avatar">👤</div>
+
+            <div class="prontuario-identificacao">
+                <span>PRONTUÁRIO DO PACIENTE</span>
+                <h2 id="prontuario-nome">Nome do paciente</h2>
+                <p id="prontuario-dados"></p>
+            </div>
+
+        </div>
+
+        <!-- RESUMO CLÍNICO -->
+
+        <div class="section-heading">
+            <h2>Resumo clínico</h2>
+        </div>
+
+        <div class="prontuario-resumo">
+
+            <div class="prontuario-info-box">
+                <span>Alergias conhecidas</span>
+                <strong id="prontuario-alergias">Não informado</strong>
+            </div>
+
+            <div class="prontuario-info-box">
+                <span>Informações adicionais</span>
+                <strong id="prontuario-observacoes">Não informado</strong>
+            </div>
+
+        </div>
+
+        <!-- NOVA EVOLUÇÃO -->
+
+        <div class="section-heading prontuario-heading">
+            <h2>Nova evolução clínica</h2>
+        </div>
+
+        <div class="prontuario-formulario">
+
+            <form id="prontuario-form">
+
+                <div class="form-grid">
+
+                    <label>
+                        Profissional responsável *
+                        <input
+                            type="text"
+                            id="prontuario-profissional"
+                            maxlength="120"
+                            placeholder="Nome do profissional"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Tipo de registro *
+                        <select id="prontuario-tipo" required>
+                            <option value="">Selecione</option>
+                            <option value="Evolução clínica">Evolução clínica</option>
+                            <option value="Observação">Observação</option>
+                            <option value="Acompanhamento">Acompanhamento</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </label>
+
+                    <label class="full-width">
+                        Descrição do registro *
+                        <textarea
+                            id="prontuario-descricao"
+                            rows="5"
+                            maxlength="3000"
+                            placeholder="Descreva as informações relevantes..."
+                            required
+                        ></textarea>
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary-button">
+                        Limpar
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Salvar evolução
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- LINHA DO TEMPO -->
+
+        <div class="section-heading prontuario-heading">
+            <h2>Histórico clínico</h2>
+            <span id="prontuario-total">0 registros</span>
+        </div>
+
+        <div class="prontuario-legenda">
+            <span>🩺 Atendimentos</span>
+            <span>❤️ Triagens</span>
+            <span>📝 Evoluções</span>
+        </div>
+
+        <div id="prontuario-historico"></div>
+
+    </div>
+
+    <!-- ESTADO INICIAL -->
+
+    <div id="prontuario-vazio" class="empty-state">
+        <div>📋</div>
+        <h3>Nenhum paciente selecionado</h3>
+        <p>Selecione um paciente para visualizar o prontuário.</p>
+    </div>
+
+    <p class="form-disclaimer prontuario-aviso">
+        Protótipo de testes. Utilize somente dados fictícios.
+    </p>
+
+</section>
+
+        <!-- RECEITAS -->
+
+        <!-- RECEITAS -->
+
+<section id="receitas" class="page">
+
+    <div class="page-heading">
+        <div class="large-icon">💊</div>
+        <h2>Receitas</h2>
+        <p>Cadastro e consulta de prescrições.</p>
+    </div>
+
+    <!-- NOVA RECEITA -->
+
+    <div class="section-heading">
+        <h2>Nova receita</h2>
+    </div>
+
+    <div class="receita-formulario">
+
+        <form id="receita-form">
+
+            <div class="form-grid">
+
+                <label class="full-width">
+                    Paciente *
+                    <select id="receita-paciente" required>
+                        <option value="">Selecione um paciente</option>
+                    </select>
+                </label>
+
+                <label>
+                    Profissional responsável *
+                    <input
+                        type="text"
+                        id="receita-profissional"
+                        maxlength="120"
+                        placeholder="Nome do profissional"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Registro profissional
+                    <input
+                        type="text"
+                        id="receita-registro"
+                        maxlength="50"
+                        placeholder="Ex.: COREN, CRM..."
+                    >
+                </label>
+
+                <label class="full-width">
+                    Tipo de receita *
+                    <select id="receita-tipo" required>
+                        <option value="">Selecione</option>
+                        <option value="Receita simples">Receita simples</option>
+                        <option value="Uso contínuo">Uso contínuo</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="receita-separador"></div>
+
+            <h3>Medicamentos</h3>
+            <p class="receita-ajuda">
+                Adicione os medicamentos conforme a prescrição do profissional.
+            </p>
+
+            <div class="form-grid">
+
+                <label class="full-width">
+                    Nome do medicamento *
+                    <input
+                        type="text"
+                        id="receita-medicamento"
+                        maxlength="150"
+                        placeholder="Nome do medicamento"
+                    >
+                </label>
+
+                <label>
+                    Dosagem *
+                    <input
+                        type="text"
+                        id="receita-dosagem"
+                        maxlength="100"
+                        placeholder="Ex.: conforme prescrição"
+                    >
+                </label>
+
+                <label>
+                    Frequência *
+                    <input
+                        type="text"
+                        id="receita-frequencia"
+                        maxlength="100"
+                        placeholder="Ex.: conforme prescrição"
+                    >
+                </label>
+
+                <label>
+                    Duração *
+                    <input
+                        type="text"
+                        id="receita-duracao"
+                        maxlength="100"
+                        placeholder="Ex.: conforme prescrição"
+                    >
+                </label>
+
+                <label>
+                    Quantidade
+                    <input
+                        type="text"
+                        id="receita-quantidade"
+                        maxlength="50"
+                        placeholder="Quantidade"
+                    >
+                </label>
+
+                <div class="full-width">
+                    <button
+                        type="button"
+                        id="receita-adicionar-item"
+                        class="secondary-button"
+                    >
+                        + Adicionar medicamento
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="receita-itens" class="receita-itens">
+                <p class="receita-sem-itens">
+                    Nenhum medicamento adicionado.
+                </p>
+            </div>
+
+            <div class="receita-separador"></div>
+
+            <label class="receita-orientacoes">
+                Orientações adicionais
+                <textarea
+                    id="receita-orientacoes"
+                    rows="4"
+                    maxlength="1500"
+                    placeholder="Orientações informadas pelo profissional..."
+                ></textarea>
+            </label>
+
+            <div class="form-actions">
+
+                <button type="reset" class="secondary-button">
+                    Limpar
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Salvar receita
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+
+    <div class="section-heading receita-historico-heading">
+        <h2>Histórico de receitas</h2>
+        <span id="receita-contagem">0 receitas</span>
+    </div>
+
+    <input
+        type="search"
+        id="receita-busca"
+        class="receita-busca"
+        placeholder="Pesquisar por paciente ou medicamento..."
+    >
+
+    <div id="receita-lista"></div>
+
+    <p class="form-disclaimer receita-aviso">
+        Protótipo de testes. Utilize somente dados fictícios.
+        Não substitui um sistema de prescrição validado.
+    </p>
+
+    <!-- ÁREA DE IMPRESSÃO -->
+
+    <div id="receita-impressao" hidden></div>
+
+</section>
+
+        <!-- FAVORITOS -->
+
+        <!-- FAVORITOS -->
+
+<section id="favoritos" class="page">
+
+    <div class="page-heading">
+        <div class="large-icon">⭐</div>
+        <h2>Favoritos</h2>
+        <p>Guarde informações importantes e lembretes.</p>
+    </div>
+
+    <!-- RESUMO -->
+
+    <div class="favoritos-resumo">
+
+        <div class="favoritos-resumo-card">
+            <span>📌</span>
+            <div>
+                <strong id="favoritos-total">0</strong>
+                <p>Salvos</p>
+            </div>
+        </div>
+
+        <div class="favoritos-resumo-card">
+            <span>⏰</span>
+            <div>
+                <strong id="favoritos-pendentes">0</strong>
+                <p>Pendentes</p>
+            </div>
+        </div>
+
+        <div class="favoritos-resumo-card">
+            <span>✓</span>
+            <div>
+                <strong id="favoritos-concluidos">0</strong>
+                <p>Concluídos</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NOVO REGISTRO -->
+
+    <div class="section-heading">
+        <h2>Novo registro</h2>
+    </div>
+
+    <div class="favoritos-formulario">
+
+        <form id="favoritos-form">
+
+            <div class="form-grid">
+
+                <label class="full-width">
+                    Título *
+                    <input
+                        type="text"
+                        id="favorito-titulo"
+                        maxlength="120"
+                        placeholder="Ex.: Retorno do paciente"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Categoria *
+                    <select id="favorito-categoria" required>
+                        <option value="">Selecione</option>
+                        <option value="Lembrete">Lembrete</option>
+                        <option value="Informação importante">Informação importante</option>
+                        <option value="Tarefa">Tarefa</option>
+                        <option value="Anotação">Anotação</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </label>
+
+                <label>
+                    Prioridade *
+                    <select id="favorito-prioridade" required>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média" selected>Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </label>
+
+                <label>
+                    Paciente relacionado
+                    <select id="favorito-paciente">
+                        <option value="">Nenhum paciente</option>
+                    </select>
+                </label>
+
+                <label>
+                    Data do lembrete
+                    <input
+                        type="date"
+                        id="favorito-data"
+                    >
+                </label>
+
+                <label class="full-width">
+                    Descrição *
+                    <textarea
+                        id="favorito-descricao"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Escreva aqui o que deseja guardar..."
+                        required
+                    ></textarea>
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="reset"
+                    class="secondary-button"
+                >
+                    Limpar
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    ⭐ Salvar nos favoritos
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- LISTA DE REGISTROS -->
+
+    <div class="section-heading favoritos-lista-heading">
+        <h2>Meus registros</h2>
+    </div>
+
+    <div class="favoritos-filtros">
+
+        <input
+            type="search"
+            id="favoritos-busca"
+            placeholder="Pesquisar informações..."
+        >
+
+        <select id="favoritos-filtro">
+            <option value="Todos">Todos os registros</option>
+            <option value="Pendentes">Pendentes</option>
+            <option value="Concluídos">Concluídos</option>
+            <option value="Alta">Alta prioridade</option>
+        </select>
+
+    </div>
+
+    <div id="favoritos-lista"></div>
+
+    <p class="form-disclaimer favoritos-aviso">
+        Protótipo de testes. Utilize somente dados fictícios.
+    </p>
+
+</section>
+
+        <!-- CONFIGURAÇÕES -->
+
+        <section id="configuracoes" class="page">
+
+            <div class="page-heading">
+                <div class="large-icon">⚙️</div>
+                <h2>Configurações</h2>
+                <p>Preferências do sistema.</p>
+            </div>
+
+        </section>
+
+        <footer>MedVida © 2026</footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
